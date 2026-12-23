@@ -185,7 +185,7 @@ for(let i=0;i<m;i++){const a=up[i],b=uq[i];up[i]=c*a-s*b;uq[i]=s*a+c*b}const vp=
 const s=u.map(c=>Math.sqrt(c.reduce((x,y)=>x+y*y,0))),o=[...s.keys()].sort((a,b)=>s[b]-s[a]);return{U:o.map(j=>u[j].map(x=>s[j]>1e-12?x/s[j]:0)),V:o.map(j=>v[j]),s:o.map(j=>s[j])}}
 function svd(A,m,n){if(m>=n)return svdTall(A,m,n);const T=new Float64Array(m*n);for(let i=0;i<m;i++)for(let j=0;j<n;j++)T[j*m+i]=A[i*n+j];const r=svdTall(T,n,m);return{U:r.V,V:r.U,s:r.s}}
 let M,N,A,U,V,S,tot,sweeping=false;
-function load(img){const sc=Math.min(1,96/Math.max(img.width,img.height));N=Math.max(2,Math.round(img.width*sc));M=Math.max(2,Math.round(img.height*sc));
+function load(img){const sc=Math.min(1,256/Math.max(img.width,img.height));N=Math.max(2,Math.round(img.width*sc));M=Math.max(2,Math.round(img.height*sc));
 const c=document.createElement('canvas');c.width=N;c.height=M;const x=c.getContext('2d');x.drawImage(img,0,0,N,M);const d=x.getImageData(0,0,N,M).data;A=new Float64Array(M*N);
 for(let i=0;i<M*N;i++)A[i]=.299*d[4*i]+.587*d[4*i+1]+.114*d[4*i+2];({U,V,s:S}=svd(A,M,N));tot=S.reduce((a,b)=>a+b*b,0);
 const r=S.length;$('k').max=r;$('kmax').textContent=r;if(+$('k').value>r)$('k').value=r;for(const id of['o','a']){$(id).width=N;$(id).height=M}draw(A,'o');update()}
